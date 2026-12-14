@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Che belle fiches!</title>
-<meta name="description" content="Che belle fiches! Chips for your home card game. One phone each, one table for everyone.">
+<meta name="description" content="Track chips and bets at your card table. Each player uses their own phone and sees the same table.">
 <meta name="theme-color" content="#0b1f17">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
@@ -125,8 +125,8 @@ details.own summary{cursor:pointer;color:var(--mute);font-size:14px}
 <section id="v-home" class="page home view" hidden>
   <div class="hero" aria-hidden="true"><div class="felt"></div><div class="row" id="heroStacks"></div></div>
   <h1>Che belle fiches!</h1>
-  <p>Chips for your home game. One phone each, one table for everyone.</p>
-  <button class="big go" id="toCreate">New game</button>
+  <p>Track chips and bets at your card table. Each player uses their own phone and sees the same table.</p>
+  <button class="big go" id="toCreate">Create a game</button>
   <form class="or" id="joinQuick"><input id="qCode" placeholder="ABCD-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" aria-label="Table code"><button type="submit">Join</button></form>
   <p class="err" id="homeErr" role="status"></p>
   <div class="install" id="install" hidden><div><b>Put Che belle fiches! on your home screen</b><p id="instTxt"></p></div><button id="instBtn" hidden>Install</button></div>
@@ -145,7 +145,7 @@ details.own summary{cursor:pointer;color:var(--mute);font-size:14px}
 .tot small{font-size:14px;color:var(--mute);font-weight:500;font-stretch:100%}
 </style>
 <section id="v-create" class="page view" hidden>
-  <h2>New game</h2>
+  <h2>Create a game</h2>
   <div class="f"><label for="cName">Your name</label><input id="cName" maxlength="30" autocomplete="nickname"></div>
   <h3 style="font-size:20px;margin:22px 0 4px">Your buy-in</h3>
   <p class="empty" style="margin:0 0 12px">Chip values for the table, and how many you start with. Others start from this and can bring more or less.</p>
@@ -192,7 +192,7 @@ details.own summary{cursor:pointer;color:var(--mute);font-size:14px}
 .plist li span{flex:1}
 .plist li span.tag{flex:none}
 .plist li small{color:var(--mute)}
-.tag{font-size:11px;font-weight:700;background:var(--gold);color:#1a1405;border-radius:6px;padding:1px 6px}
+.tag{font-size:13px;color:var(--mute)}
 .addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:20px}
 @media(max-width:400px){.lobby .codebox{grid-template-columns:1fr;justify-items:center;text-align:center}}
 </style>
@@ -221,7 +221,7 @@ details.own summary{cursor:pointer;color:var(--mute);font-size:14px}
 .opp .tagp{display:flex;flex-direction:column;align-items:center;background:#0d1914e6;border:1px solid #ffffff2e;border-radius:10px;padding:4px 9px 5px;box-shadow:0 4px 10px #0009;max-width:120px}
 .opp b{font-size:13px;font-weight:650;display:flex;align-items:center;gap:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .opp .n{font-size:15px}
-.opp em{font-style:normal;font-size:12px;font-weight:700;background:#000a;border-radius:999px;padding:1px 8px;color:var(--gold);margin-top:2px}
+.opp em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold);margin-top:2px;text-shadow:0 1px 3px #000}
 .opp em.f{color:var(--mute)}
 .opp.next .tagp{box-shadow:0 0 0 3px var(--gold),0 0 20px #f2c14e99}
 .opp.sel .tagp{background:var(--card);color:var(--cardink)}
@@ -241,7 +241,7 @@ details.own summary{cursor:pointer;color:var(--mute);font-size:14px}
 .mytot{display:flex;align-items:baseline;gap:8px}
 .mytot .n{font-size:28px}
 .mytot small{color:var(--mute);font-size:14px}
-.mybet{font-size:13px;font-weight:700;background:#000a;color:var(--gold);border-radius:999px;padding:2px 10px;min-height:22px}
+.mybet{font-size:14px;font-weight:700;color:var(--gold);min-height:20px;text-shadow:0 1px 3px #000}
 .mybet:empty{visibility:hidden}
 .forwho{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--card);color:var(--cardink);border-radius:999px;padding:3px 4px 3px 12px;font-size:14px;font-weight:600;z-index:3}
 .forwho button{min-height:30px;padding:0 10px;font-size:13px;background:var(--cardink);color:var(--card);border-radius:999px}
@@ -350,7 +350,7 @@ details.own summary{cursor:pointer;color:var(--mute);font-size:14px}
   <div class="sec"><h3>Invite</h3><p>Show the code and QR to anyone who wants to sit down.</p><button id="showCode">Show code and QR</button></div>
   <div class="sec"><h3>Suggested buy-in</h3><p id="dothint"></p><div class="dot" id="sDot"></div><p class="tot" id="sTot"></p></div>
   <div class="sec"><h3>Players and chips</h3><p>Fix a count if a chip went missing. Names and chips update on every phone.</p><div id="pedit"></div><p class="err" id="omsg"></p></div>
-  <div class="sec"><h3>New round of play</h3><p>Gives everyone back chips worth what they bought in with, and clears past hands.</p><button id="resetAll">Reset all stacks</button></div>
+  <div class="sec"><h3>New round</h3><p>Gives everyone back chips worth what they bought in with, and clears past hands.</p><button id="resetAll">Reset all stacks</button></div>
  </div>
 </section>
 </main>
@@ -585,7 +585,7 @@ function stacksOf(c,size,btn,label){return denoms().filter(d=>label||int(c[d],0)
 
 /* ads */
 function adHTML(s){
-  if(!s.name)return `<div class="ad ph"><small>Sponsored</small><span class="lg2">+</span><b>Your business here</b><p>Put your bar, pizzeria or shop in front of every player at the table.</p></div>`;
+  if(!s.name)return `<div class="ad ph" style="grid-template-columns:1fr"><small>Sponsored</small><b>Ad space available</b><p style="grid-column:1">A local bar or shop can appear here, on every player’s phone.</p></div>`;
   const inner=`<small>Sponsored</small><span class="lg2">${esc(s.name.trim().charAt(0).toUpperCase())}</span><b>${esc(s.name)}</b><p>${esc(s.text)}</p>${s.url&&s.cta?`<span class="cta">${esc(s.cta)}</span>`:''}`;
   return s.url?`<a class="ad" href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div class="ad">${inner}</div>`;
 }
@@ -622,7 +622,7 @@ function renderLobby(){
   const L=list(),h=isHost();
   $('#codeL').textContent=fmt(code);
   $('#pcount').textContent=`Players (${L.length})`;
-  $('#lplayers').innerHTML=L.map(p=>`<li><i class="d" style="--t:${col(p)}"></i><span>${esc(p.name)}${p.uid===myUid?' <small>(you)</small>':''}${!p.uid?' <small>· no phone</small>':''}</span>${p.uid&&p.uid===G.hostUid?'<span class="tag">Host</span>':''}${h&&p.uid!==myUid?`<button class="x" data-kick="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">×</button>`:''}</li>`).join('');
+  $('#lplayers').innerHTML=L.map(p=>`<li><i class="d" style="--t:${col(p)}"></i><span>${esc(p.name)}${p.uid===myUid?' <small>(you)</small>':''}${!p.uid?' <small>· no phone</small>':''}</span>${p.uid&&p.uid===G.hostUid?'<span class="tag">host</span>':''}${h&&p.uid!==myUid?`<button class="x" data-kick="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">×</button>`:''}</li>`).join('');
   $('#hostL').hidden=!h;$('#waitL').hidden=h;
   if(h&&!$('#hostL').contains(document.activeElement)){$('#lDot').innerHTML=dotHTML('l',G.chips,!untouched());$('#lTot').innerHTML=totHTML(G.chips)}
   $('#startG').disabled=L.length<2;$('#startG').textContent=L.length<2?'Waiting for a second player':'Start game';
@@ -670,7 +670,7 @@ function renderTable(){
   $('#undo').disabled=!((last&&(h||(a&&last.p===a.id)))||(!last&&h&&G.last&&G.last.n===G.n-1));
   if(!winMode){
     const due=a?mx-bet(a):0;
-    $('#stat').innerHTML=a?`${tn.txt?`<b>${esc(tn.txt)}</b> · `:''}${isOut(a)?'folded':due>0?`${eur(due)} to call`:pot?'you’re even':'tap a stack to bet'}`:'Join from the home screen to play';
+    $('#stat').innerHTML=a?`${isOut(a)?'Folded':due>0?`<b>${eur(due)}</b> to call`:pot?'You’re even':'Tap a stack to bet'}`:'Join from the home screen to play';
     const c=$('#call'),can=a&&due>0&&!isOut(a)&&val(a.c)>0;c.disabled=!can;c.textContent=can?(val(a.c)<=due?`All-in ${eur(val(a.c))}`:`Call ${eur(due)}`):'Call';
     $('#fold').disabled=!a||isOut(a);
     $('#awardBtn').hidden=!h;$('#awardBtn').disabled=!pot;

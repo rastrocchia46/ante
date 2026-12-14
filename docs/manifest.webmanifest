@@ -1,7 +1,7 @@
 {
   "name": "Che belle fiches!",
   "short_name": "Belle fiches",
-  "description": "Chips for your home card game. One phone each, one table for everyone.",
+  "description": "Track chips and bets at your card table. Each player uses their own phone and sees the same table.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

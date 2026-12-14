@@ -8,6 +8,7 @@ import {
 
 // Wraps Firestore in the small store interface the app was written against:
 // db.doc(path).get/set/delete/onSnapshot and db.collection(path).onSnapshot.
+// Listeners also report when data is confirmed by the server, which the app uses to know a table has loaded.
 function wrapSnap(s) {
   return { exists: s.exists(), data: () => s.data(), metadata: { fromCache: s.metadata.fromCache } };
 }
@@ -34,13 +35,13 @@ async function connect(config) {
         get: async () => wrapSnap(await getDoc(r)),
         set: d => setDoc(r, d),
         delete: () => deleteDoc(r),
-        onSnapshot: (cb, err) => onSnapshot(r, s => cb(wrapSnap(s)), err)
+        onSnapshot: (cb, err) => onSnapshot(r, { includeMetadataChanges: true }, s => cb(wrapSnap(s)), err)
       };
     },
     collection: p => {
       const r = collection(fs, p);
       return {
-        onSnapshot: (cb, err) => onSnapshot(r, q => cb({ metadata: { fromCache: q.metadata.fromCache }, docs: q.docs.map(wrapSnap) }), err)
+        onSnapshot: (cb, err) => onSnapshot(r, { includeMetadataChanges: true }, q => cb({ metadata: { fromCache: q.metadata.fromCache }, docs: q.docs.map(wrapSnap) }), err)
       };
     }
   };

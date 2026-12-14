@@ -1,6 +1,6 @@
 // Keeps the app shell on the phone so Ante opens fast and still starts without signal.
 // Always tries the network first, so friends get updates as soon as they're online.
-const CACHE = 'ante-shell-v1';
+const CACHE = 'ante-shell-v2';
 const SHELL = ['./', './index.html', './fb.js', './qrcode.js', './firebase-config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {

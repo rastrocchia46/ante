@@ -1,4 +1,4 @@
-# Ante
+# Che belle fiches!
 
 Segnapunti per le fiche delle partite a carte tra amici. Ognuno usa il proprio telefono, il tavolo è condiviso in tempo reale.
 

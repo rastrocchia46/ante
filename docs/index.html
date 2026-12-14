@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ante</title>
-<meta name="description" content="Chips for your home card game. One phone each, one table for everyone.">
+<title>Che belle fiches!</title>
+<meta name="description" content="Che belle fiches! Chips for your home card game. One phone each, one table for everyone.">
 <meta name="theme-color" content="#0b1f17">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ante">
+<meta name="apple-mobile-web-app-title" content="Belle fiches">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
@@ -64,8 +64,9 @@ i.d{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;back
 
 <style>
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:calc(6px + env(safe-area-inset-top)) max(16px,calc((100% - 1180px)/2 + 16px)) 6px;background:var(--bg);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;font-stretch:115%;letter-spacing:-.01em;background:none;border:0;padding:0;min-height:40px}
+.brand{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;font-stretch:100%;white-space:nowrap;letter-spacing:-.01em;background:none;border:0;padding:0;min-height:40px}
 .brand svg{width:26px;height:26px}
+@media(max-width:620px){body.ingame .brand .bt{display:none}}
 .live{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:5px}
 .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute)}
 .live.on::before{background:#5fe08f;box-shadow:0 0 0 3px #5fe08f33}
@@ -75,7 +76,7 @@ nav.tabs button{background:none;border:0;border-radius:0;min-height:42px;padding
 nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
 </style>
 <header class="top">
-  <button class="brand" id="brand" aria-label="Ante home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d93a3f"/><circle cx="16" cy="16" r="15" fill="none" stroke="#fff" stroke-width="3.2" stroke-dasharray="5.9 5.9"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#fff" stroke-width="1.4"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">A</text></svg>Ante</button>
+  <button class="brand" id="brand" aria-label="Che belle fiches! home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d93a3f"/><circle cx="16" cy="16" r="15" fill="none" stroke="#fff" stroke-width="3.2" stroke-dasharray="5.9 5.9"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#fff" stroke-width="1.4"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Georgia,serif">€</text></svg><span class="bt">Che belle fiches!</span></button>
   <span class="live" id="live">Offline</span>
   <button id="codeBtn" hidden aria-label="Show table code and QR"></button>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden>
@@ -103,7 +104,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--g
 .hero{position:relative;height:300px;margin:0 -16px 8px;overflow:hidden}
 .hero .felt{position:absolute;left:-14%;right:-14%;bottom:-90px;height:900px;border-radius:50% 50% 0 0/24% 24% 0 0;transform:perspective(1200px) rotateX(35deg);transform-origin:50% 100%;border-bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 80% 60% at 50% 30%,#1f6e4a,#155637 55%,#0c3a25 90%);border:22px solid #16100d;border-bottom:0;box-shadow:inset 0 0 0 5px #5b3a22,inset 0 0 0 6px #2a1a10,inset 0 30px 40px #0009,0 -1px 0 #3a2a22,0 -14px 30px #0008}
 .hero .row{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:18px}
-.home h1{font-size:54px;font-stretch:112%;letter-spacing:-.02em;margin:6px 0 4px}
+.home h1{font-size:clamp(40px,11vw,56px);font-stretch:100%;letter-spacing:-.02em;margin:6px 0 6px}
 .home>p{margin:0 0 24px;color:var(--mute);font-size:18px}
 .big{width:100%;min-height:56px;font-size:18px}
 .or{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
@@ -123,12 +124,12 @@ details.own summary{cursor:pointer;color:var(--mute);font-size:14px}
 </style>
 <section id="v-home" class="page home view" hidden>
   <div class="hero" aria-hidden="true"><div class="felt"></div><div class="row" id="heroStacks"></div></div>
-  <h1>Ante</h1>
+  <h1>Che belle fiches!</h1>
   <p>Chips for your home game. One phone each, one table for everyone.</p>
   <button class="big go" id="toCreate">New game</button>
   <form class="or" id="joinQuick"><input id="qCode" placeholder="ABCD-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" aria-label="Table code"><button type="submit">Join</button></form>
   <p class="err" id="homeErr" role="status"></p>
-  <div class="install" id="install" hidden><div><b>Put Ante on your home screen</b><p id="instTxt"></p></div><button id="instBtn" hidden>Install</button></div>
+  <div class="install" id="install" hidden><div><b>Put Che belle fiches! on your home screen</b><p id="instTxt"></p></div><button id="instBtn" hidden>Install</button></div>
   <ul class="recent" id="recent"></ul>
   <div class="adwrap" id="adHome"></div>
 </section>
@@ -197,7 +198,7 @@ details.own summary{cursor:pointer;color:var(--mute);font-size:14px}
 </style>
 <section id="v-lobby" class="page lobby view" hidden>
   <h2>Waiting for players</h2>
-  <div class="codebox"><div class="qr" id="qrL"></div><div><b id="codeL"></b><small>Scan the QR, or open Ante and enter this code.</small><button data-copy>Copy link</button></div></div>
+  <div class="codebox"><div class="qr" id="qrL"></div><div><b id="codeL"></b><small>Scan the QR, or open Che belle fiches! and enter this code.</small><button data-copy>Copy link</button></div></div>
   <h3 style="font-size:20px;margin-bottom:6px" id="pcount">Players</h3>
   <ul class="plist" id="lplayers"></ul>
   <div id="hostL">
@@ -379,15 +380,15 @@ details.own summary{cursor:pointer;color:var(--mute);font-size:14px}
 @media(max-width:420px){.ad{grid-template-columns:auto minmax(0,1fr)}.ad .cta{grid-row:auto;grid-column:2;justify-self:start;margin-top:6px}}
 </style>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Table code">
-  <div class="box"><div class="qr" id="qrS"></div><b id="codeS"></b><p>Scan to join, or enter the code in Ante.</p>
+  <div class="box"><div class="qr" id="qrS"></div><b id="codeS"></b><p>Scan to join, or enter the code in Che belle fiches!</p>
   <div class="r"><button data-copy>Copy link</button><button id="closeS">Close</button></div>
   <button class="leave" id="leave">Leave this table</button></div>
 </div>
 <div id="toast" hidden><span id="toastTxt"></span><button id="toastUndo">Undo</button></div>
 
-<script src="firebase-config.js"></script>
-<script src="fb.js"></script>
-<script src="qrcode.js"></script>
+<script src="firebase-config.js?v=3"></script>
+<script src="fb.js?v=3"></script>
+<script src="qrcode.js?v=3"></script>
 <script>
 {
 const ART=location.origin+location.pathname;
@@ -405,7 +406,7 @@ function faceSVG(v,k){
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><radialGradient id="g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient><radialGradient id="p" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#e9e3d6"/></radialGradient></defs>`+
    `<circle cx="50" cy="50" r="50" fill="${k.c}"/>${ins}<circle cx="50" cy="50" r="35.5" fill="none" stroke="${k.e}" stroke-width="1.6" stroke-dasharray="3.2 2.6" opacity=".55"/>`+
    `<circle cx="50" cy="50" r="31" fill="url(#p)" stroke="${k.c}" stroke-width="2.2"/><circle cx="50" cy="50" r="27.6" fill="none" stroke="${k.c}" stroke-width=".55" opacity=".8"/>`+
-   `<text x="50" y="39.5" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="5.6" letter-spacing="1.6" fill="${k.c}">ANTE</text>`+
+   `<text x="50" y="39.5" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="5" letter-spacing="1.1" fill="${k.c}">BELLE FICHES</text>`+
    `<text x="50" y="${50+fs*.36}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="${fs}" fill="#1c1a17">${t}</text>`+
    `<text x="50" y="68.5" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="4.6" letter-spacing="1.2" fill="#1c1a17" opacity=".75">EURO</text>`+
    `<circle cx="50" cy="50" r="50" fill="url(#g)"/></svg>`;
@@ -708,7 +709,7 @@ function renderSet(force){
 }
 function render(force){
   $('#live').textContent=mode==='db'?'Live':'Offline';$('#live').classList.toggle('on',mode==='db');
-  const inGame=view==='game'||view==='lobby';
+  const inGame=view==='game'||view==='lobby';document.body.classList.toggle('ingame',inGame);
   $('#codeBtn').hidden=!(inGame&&code);if(code)$('#codeBtn').textContent=fmt(code);
   $('#tabs').hidden=view!=='game';
   if(view==='home')renderHome();
@@ -964,7 +965,7 @@ document.addEventListener('click',e=>{
     case 'toastUndo':$('#toast').hidden=true;undoLast(null,true);break;
     case 'forDone':sel=null;render();break;
     case 'resetAll':if(!arm(b,'Sure? Tap again'))break;resetStacks();render(true);toast('Everyone has their buy-in back',false);break;
-    case 'copy':{const pot=potV();const txt=`Ante ${fmt(code)} · balances\n`+list().map(p=>`${p.name}: ${sgn(val(p.c)-p.inv)} (has ${eur(val(p.c))}, in ${eur(p.inv)})`).join('\n')+(pot?`\nIn the pot: ${eur(pot)}`:'');
+    case 'copy':{const pot=potV();const txt=`Che belle fiches! ${fmt(code)} · balances\n`+list().map(p=>`${p.name}: ${sgn(val(p.c)-p.inv)} (has ${eur(val(p.c))}, in ${eur(p.inv)})`).join('\n')+(pot?`\nIn the pot: ${eur(pot)}`:'');
       const box=$('#copybox');Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{box.hidden=true;toast('Copied',false)}).catch(()=>{box.value=txt;box.hidden=false;box.focus();box.select()});break}
   }
 });
@@ -1030,7 +1031,7 @@ async function start(x){
 }
 (async()=>{
   let x=null;
-  try{const cfg=window.ANTE_FIREBASE;if(cfg&&cfg.apiKey&&window.AnteFB){const r=await window.AnteFB.connect(cfg);x=r.db;myUid='u:'+r.uid}}catch(e){console.warn('Ante: running on this device only',e)}
+  try{const cfg=window.ANTE_FIREBASE;if(cfg&&cfg.apiKey&&window.AnteFB){const r=await window.AnteFB.connect(cfg);x=r.db;myUid='u:'+r.uid}}catch(e){console.warn('Che belle fiches: running on this device only',e)}
   clearTimeout(t0);start(x);
 })();
 }

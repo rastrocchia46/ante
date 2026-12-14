@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A table is opened by its 8-character code. Nobody can list all tables.
+    match /games/{code} {
+      allow get: if request.auth != null;
+      allow list: if false;
+      allow create: if request.auth != null
+        && code.matches('^[A-Z0-9]{8}$')
+        && request.resource.data.hostUid == 'u:' + request.auth.uid;
+      allow update: if request.auth != null;
+      allow delete: if false;
+
+      // Players at a table. Anyone signed in to the app can play; only the host can remove someone.
+      match /players/{pid} {
+        allow read: if request.auth != null;
+        allow create, update: if request.auth != null
+          && exists(/databases/$(database)/documents/games/$(code))
+          && request.resource.data.id == pid;
+        allow delete: if request.auth != null
+          && get(/databases/$(database)/documents/games/$(code)).data.hostUid == 'u:' + request.auth.uid;
+      }
+    }
+
+    // Sponsor slots: everyone reads them, they are edited from the Firebase console only.
+    match /ads/{slot} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
